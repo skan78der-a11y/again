@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Four.meme: Best Memecoin Launchpad on BNB Chain | Create & Launch Tokens</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <meta name="description" content="Launch your meme coin on BNB Chain in minutes! Four.meme offers the cheapest, no-code token creator with instant PancakeSwap listing. Explore trending coins like FORM token, join presales, and learn how to trade memecoins. 100% legit & secure. Start now →">
+    <meta property="og:url" content="https://four.meme">
+    <meta property="og:title" content="Four.meme: Best Memecoin Launchpad on BNB Chain | Create & Launch Tokens">
+    <meta property="og:description" content="Launch your meme coin on BNB Chain in minutes! Four.meme offers the cheapest, no-code token creator with instant PancakeSwap listing. Explore trending coins like FORM token, join presales, and learn how to trade memecoins. 100% legit & secure. Start now →">
+    <meta property="og:image" content="https://four.meme/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: #000;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 1rem 100px 1rem;
+        }
+        
+        .site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: #000;
+            padding: 12px 20px;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .site-logo img {
+            height: 35px;
+            width: auto;
+            display: block;
+        }
+        
+        .site-footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: #000;
+            color: #9ca3af;
+            text-align: center;
+            padding: 16px;
+            font-size: 11px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            z-index: 1000;
+        }
+        
+        .site-footer p {
+            margin: 0;
+            line-height: 1.5;
+        }
+        
+        @font-face {
+            font-family: '720Font';
+            src: url("720-font.otf") format('opentype');
+            font-weight: normal;
+            font-style: normal;
+        }
+        
+        .select-coin-title {
+            font-family: '720Font', sans-serif !important;
+        }
+        
+        .subtitle-text {
+            font-family: '720Font', sans-serif !important;
+        }
+        
+        .vote-for-title {
+            font-family: '720Font', sans-serif !important;
+            background: linear-gradient(90deg, #6CFF32, #40FFB0, #6CFF32);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s ease infinite;
+            display: inline-block;
+        }
+        
+        .main-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            align-items: center;
+            max-width: 1200px;
+            width: 100%;
+            padding: 1rem;
+            justify-content: center;
+        }
+        
+        .profile-circle-container > div {
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
+            cursor: pointer;
+        }
+        
+        .profile-circle-container > div:hover {
+            transform: scale(1.15);
+            box-shadow: 0 0 45px rgba(108, 255, 50, 0.8), 0 0 90px rgba(108, 255, 50, 0.5);
+        }
+        
+        .profile-circle-container > div > div {
+            transition: box-shadow 0.4s ease;
+        }
+        
+        .profile-circle-container > div:hover > div {
+            box-shadow: 0 25px 80px rgba(102, 126, 234, 0.5);
+        }
+        
+        @media (min-width: 1024px) {
+            .main-container {
+                flex-direction: row;
+                gap: 6rem;
+                align-items: center;
+                justify-content: center;
+            }
+            
+            .profile-circle-container {
+                flex-shrink: 0;
+            }
+            
+            .profile-circle-container > div {
+                width: 280px !important;
+                height: 280px !important;
+            }
+            
+            .profile-circle-container > div > div {
+                width: 270px !important;
+                height: 270px !important;
+            }
+            
+            .voting-card-container {
+                flex: 1;
+                max-width: 750px !important;
+                padding: 2rem !important;
+            }
+            
+            .vote-for-title, .select-coin-title {
+                font-size: 1.8rem !important;
+            }
+            
+            .subtitle-text {
+                font-size: 1rem !important;
+            }
+            
+            .voting-card-container button {
+                padding: 1.5rem !important;
+            }
+            
+            .voting-card-container button img {
+                height: 1.2rem !important;
+            }
+            
+            .bottom-grid > div {
+                padding: 1.5rem !important;
+            }
+            
+            .bottom-grid h3 {
+                font-size: 1.1rem !important;
+            }
+            
+            #voteFeed > div {
+                padding: 0.75rem 0 !important;
+            }
+            
+            #voteFeed img {
+                width: 40px !important;
+                height: 40px !important;
+            }
+            
+            #voteFeed .vote-address {
+                font-size: 1rem !important;
+            }
+            
+            #voteFeed .vote-action {
+                font-size: 0.875rem !important;
+            }
+            
+            #voteFeed .vote-time {
+                font-size: 0.875rem !important;
+            }
+            
+            .why-vote-text {
+                font-size: 1rem !important;
+            }
+            
+            .progress-percentage {
+                font-size: 1.1rem !important;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .header-title {
+                flex-direction: column !important;
+                gap: 0.5rem !important;
+            }
+            
+            .bottom-grid {
+                grid-template-columns: 1fr !important;
+            }
+        }
+        
+        @media (min-width: 640px) {
+            .bottom-grid {
+                grid-template-columns: 1fr 1fr !important;
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes progressShimmer {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+        
+        .gradient-text {
+            background: linear-gradient(90deg, #6CFF32, #4CAF50, #6CFF32);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s ease infinite;
+        }
+        
+        .gradient-button {
+            background: linear-gradient(90deg, #6CFF32, #40FFB0, #6CFF32);
+            background-size: 200% auto;
+            animation: gradientShift 3s ease infinite;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .gradient-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 24px rgba(108, 255, 50, 0.4);
+        }
+        
+        #voteFeed::-webkit-scrollbar {
+            width: 4px;
+        }
+        
+        #voteFeed::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.02);
+            border-radius: 10px;
+        }
+        
+        #voteFeed::-webkit-scrollbar-thumb {
+            background: rgba(108,255,50,0.3);
+            border-radius: 10px;
+        }
+        
+        #voteFeed::-webkit-scrollbar-thumb:hover {
+            background: rgba(108,255,50,0.5);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with Logo -->
+    <header class="site-header">
+        <a class="site-logo" href="https://four.meme/">
+            <img src="logo.fd63b04b.svg" alt="Four.meme" loading="lazy">
+        </a>
+    </header>
+    
+    <!-- Powered by Four.meme Badge - Top Right -->
+    <div style="position: fixed; top: 16px; right: 16px; z-index: 9999; background: #1a1b1f; border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 7px 12px; box-shadow: 0 3px 10px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center;">
+        <span style="color: #e5e7eb; font-size: 0.75rem; font-weight: 500; line-height: 1;">Powered by <span style="color: #6CFF32;">four.meme</span></span>
+    </div>
+    
+    <div class="main-container">
+        <!-- Profile Picture -->
+        <div class="profile-circle-container" style="flex-shrink: 0;">
+            <div style="width: 210px; height: 210px; border-radius: 50%; background: #6CFF32; padding: 3px; box-shadow: 0 0 30px rgba(108, 255, 50, 0.6), 0 0 60px rgba(108, 255, 50, 0.3); display: flex; align-items: center; justify-content: center;">
+                <div style="width: 200px; height: 200px; border-radius: 50%; background-image: url('pp.jpg'); background-size: cover; background-position: center; box-shadow: 0 20px 60px rgba(102, 126, 234, 0.3);"></div>
+            </div>
+        </div>
+
+        <!-- Voting Card -->
+        <div class="voting-card-container" style="width: 100%; max-width: 600px; border-radius: 1.5rem; padding: 1.5rem; background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 100%); border: 1px solid rgba(255,255,255,0.15); backdrop-filter: blur(20px); box-shadow: 0 8px 32px rgba(0,0,0,0.3);">
+            <!-- Header -->
+            <div style="margin-bottom: 1.5rem; text-align: center;">
+                <div class="header-title" style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                    <h1 class="vote-for-title" style="font-size: clamp(1rem, 2.5vw, 1.4rem); font-weight: bold; margin: 0; padding: 0; white-space: nowrap; text-transform: uppercase; line-height: 1; height: auto;">VOTE FOR</h1>
+                    <h1 class="select-coin-title" style="font-size: clamp(1rem, 2.5vw, 1.4rem); font-weight: bold; color: #fff; margin: 0; padding: 0; white-space: nowrap; text-transform: uppercase; line-height: 1; height: auto;">SELECT COIN</h1>
+                </div>
+                <p class="subtitle-text" style="font-size: clamp(0.65rem, 1.8vw, 0.8rem); color: #9ca3af; font-weight: 500;">Vote to Prioritise Listing + Earn XP</p>
+            </div>
+
+            <!-- Voting Progress Bar -->
+            <div style="margin-bottom: 2rem;">
+                <div style="width: 100%; height: 8px; background: rgba(255,255,255,0.1); border-radius: 1rem; overflow: hidden; position: relative;">
+                    <div style="width: 94%; height: 100%; background: linear-gradient(90deg, #00E5FF, #6CFF32, #00E5FF); background-size: 200% 100%; animation: progressShimmer 2s linear infinite; border-radius: 1rem;"></div>
+                </div>
+                <div style="text-align: right; margin-top: 0.5rem;">
+                    <span class="progress-percentage" style="color: #6CFF32; font-weight: 600; font-size: 0.875rem;">94%</span>
+                </div>
+            </div>
+
+            <!-- Vote Button -->
+            <button class="gradient-button connect-wallet" style="width: 100%; padding: 1.25rem; border-radius: 0.75rem; border: 1px solid rgba(255,255,255,0.1); cursor: pointer; transition: all 0.3s; margin-bottom: 2rem; display: flex; align-items: center; justify-content: center;">
+                <img src="vote_now_white_transparent_full_fixed.png" alt="Vote Now" style="height: 0.9rem; width: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4)) drop-shadow(0 0 12px rgba(255,255,255,0.2));">
+            </button>
+
+            <!-- Bottom Grid -->
+            <div class="bottom-grid" style="display: grid; grid-template-columns: 1fr; gap: 1rem;">
+                <!-- Live Vote Feed -->
+                <div style="border-radius: 1rem; padding: 1rem; background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.05);">
+                    <h3 style="font-size: 0.875rem; font-weight: 600; color: #fff; margin-bottom: 1rem;">Live Vote Feed</h3>
+                    <div id="voteFeed" style="max-height: 200px; overflow-y: auto; padding-right: 0.5rem;"></div>
+                </div>
+
+                <!-- Why Vote -->
+                <div style="border-radius: 1rem; padding: 1rem; background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.05);">
+                    <h3 style="font-size: 0.875rem; font-weight: 600; color: #fff; margin-bottom: 1rem;">Why vote?</h3>
+                    <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                        <div style="display: flex; gap: 0.5rem; align-items: flex-start;">
+                            <div style="width: 6px; height: 6px; border-radius: 50%; background: #6CFF32; margin-top: 6px; flex-shrink: 0;"></div>
+                            <p class="why-vote-text" style="color: #d1d5db; font-size: 0.875rem; line-height: 1.5; margin: 0;">Community support decides the next listing.</p>
+                        </div>
+                        <div style="display: flex; gap: 0.5rem; align-items: flex-start;">
+                            <div style="width: 6px; height: 6px; border-radius: 50%; background: #6CFF32; margin-top: 6px; flex-shrink: 0;"></div>
+                            <p class="why-vote-text" style="color: #d1d5db; font-size: 0.875rem; line-height: 1.5; margin: 0;">Vote and earn <span style="color: #6CFF32;">four.meme XP</span> — unlock perks & early access features.</p>
+                        </div>
+                        <div style="display: flex; gap: 0.5rem; align-items: flex-start;">
+                            <div style="width: 6px; height: 6px; border-radius: 50%; background: #6CFF32; margin-top: 6px; flex-shrink: 0;"></div>
+                            <p class="why-vote-text" style="color: #d1d5db; font-size: 0.875rem; line-height: 1.5; margin: 0;">Stay ahead of the hype — vote early!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer with Disclaimer -->
+    <footer class="site-footer">
+        <p>© Four.meme. All rights reserved. Trading memecoins involves risk—do your own research.</p>
+    </footer>
+    
+    <script src="/main.js"></script>
+    <script src="/vote-feed-animator.js"></script>
+</body>
+</html>
